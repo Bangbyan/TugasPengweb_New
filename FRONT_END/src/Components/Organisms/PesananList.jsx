@@ -1,10 +1,10 @@
-import PesananCard from "./PesananCard";
+﻿import PesananCard from "./PesananCard";
 
 const PesananList = ({ pesanan, teksKosong, idDipilih, onPilih, onAksi }) => {
   if (pesanan.length === 0) {
     return (
       <div className="flex min-h-[240px] flex-col items-center justify-center rounded-lg border border-gray-200 bg-white px-5 py-12 text-center">
-        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#2186ff] text-white">
+        <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#0b63ce] text-white">
           <ion-icon name="restaurant-outline" className="text-3xl" />
         </div>
 

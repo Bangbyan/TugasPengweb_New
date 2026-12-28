@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+﻿import { useCallback, useState } from "react";
 import Button from "../Atoms/Button";
 import Alert from "../Atoms/Alert";
 import Spinner from "../Atoms/Spinner";
@@ -130,7 +130,7 @@ const PesananForm = ({ onClose, onTersimpan }) => {
                       type="button"
                       aria-label={`Tambah ${menu.nama}`}
                       onClick={() => ubahJumlah(menu, 1)}
-                      className="flex h-8 w-8 items-center justify-center rounded-md bg-[#2186ff] text-white hover:bg-[#086bdc]"
+                      className="flex h-8 w-8 items-center justify-center rounded-md bg-[#0b63ce] text-white hover:bg-[#084fa8]"
                     >
                       <ion-icon name="add-outline" />
                     </button>

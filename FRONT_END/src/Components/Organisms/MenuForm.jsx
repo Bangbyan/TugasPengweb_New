@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import Button from "../Atoms/Button";
 import Alert from "../Atoms/Alert";
 import { api } from "../../lib/api";
@@ -164,7 +164,7 @@ const MenuForm = ({ menuAwal, onSimpan, onHapus, onClose }) => {
               type="button"
               onClick={buatDeskripsiAI}
               disabled={membuatDeskripsi}
-              className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#2186ff] hover:bg-blue-100 disabled:opacity-60"
+              className="inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#0b63ce] hover:bg-blue-100 disabled:opacity-60"
             >
               <ion-icon name="sparkles-outline" />
               {membuatDeskripsi ? "Membuat..." : "Buat dengan AI"}

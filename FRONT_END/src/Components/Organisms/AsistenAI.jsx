@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 
 const SARAN = [
@@ -43,7 +43,7 @@ const AsistenAI = () => {
       <button
         type="button"
         onClick={() => setTerbuka(true)}
-        className="fixed bottom-5 right-5 z-[55] flex items-center gap-2 rounded-full bg-[#2186ff] px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-[#086bdc] print:hidden"
+        className="fixed bottom-5 right-5 z-[55] flex items-center gap-2 rounded-full bg-[#0b63ce] px-5 py-3 text-sm font-semibold text-white shadow-xl transition hover:bg-[#084fa8] print:hidden"
       >
         <ion-icon name="sparkles-outline" className="text-lg" />
         Tanya Asisten AI
@@ -56,7 +56,7 @@ const AsistenAI = () => {
       aria-label="Asisten AI"
       className="fixed bottom-5 right-5 z-[55] flex h-[520px] max-h-[80vh] w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl print:hidden"
     >
-      <header className="flex items-center justify-between bg-[#2186ff] px-4 py-3 text-white">
+      <header className="flex items-center justify-between bg-[#0b63ce] px-4 py-3 text-white">
         <div className="flex items-center gap-2">
           <ion-icon name="sparkles-outline" className="text-lg" />
           <div>
@@ -79,7 +79,7 @@ const AsistenAI = () => {
                   key={s}
                   type="button"
                   onClick={() => kirim(s)}
-                  className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-gray-700 hover:border-[#2186ff]"
+                  className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-left text-gray-700 hover:border-[#0b63ce]"
                 >
                   {s}
                 </button>
@@ -92,7 +92,7 @@ const AsistenAI = () => {
           <div key={i} className={`flex ${p.role === "user" ? "justify-end" : "justify-start"}`}>
             <p
               className={`max-w-[85%] whitespace-pre-line rounded-lg px-3 py-2 ${
-                p.role === "user" ? "bg-[#2186ff] text-white" : "border border-gray-200 bg-white text-gray-800"
+                p.role === "user" ? "bg-[#0b63ce] text-white" : "border border-gray-200 bg-white text-gray-800"
               }`}
             >
               {p.content}
@@ -124,7 +124,7 @@ const AsistenAI = () => {
           type="submit"
           disabled={memuat || !input.trim()}
           aria-label="Kirim"
-          className="flex h-10 w-10 items-center justify-center rounded-md bg-[#2186ff] text-white disabled:opacity-50"
+          className="flex h-10 w-10 items-center justify-center rounded-md bg-[#0b63ce] text-white disabled:opacity-50"
         >
           <ion-icon name="send-outline" />
         </button>

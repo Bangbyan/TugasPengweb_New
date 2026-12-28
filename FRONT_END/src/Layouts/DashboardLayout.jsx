@@ -1,5 +1,6 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import "../ionicons";
 import { useAuth } from "../hooks/useAuth";
 import AsistenAI from "../Components/Organisms/AsistenAI";
 
@@ -61,7 +62,7 @@ const DashboardLayout = ({ children, className = "bg-gray-50 text-gray-900" }) =
               aria-label="Profil pengguna"
               aria-expanded={profilTerbuka}
               onClick={() => setProfilTerbuka((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2186ff] text-white transition hover:bg-[#086bdc]"
+              className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0b63ce] text-white transition hover:bg-[#084fa8]"
             >
               <ion-icon name="person-outline" className="text-xl" />
             </button>

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import InfoAngka from "../Components/Molecules/InfoAngka";
 
 const LandingPage = () => {
@@ -39,7 +39,7 @@ const LandingPage = () => {
           <div className="flex items-center gap-2.5 border-t border-gray-100 pt-4">
             <Link
               to="/login"
-              className="inline-flex h-9.5 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#2186ff] bg-[#2186ff] px-3.5 text-xs font-semibold text-white transition hover:-translate-y-px hover:bg-[#086bdc] sm:px-5.5"
+              className="inline-flex h-9.5 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-[#0b63ce] bg-[#0b63ce] px-3.5 text-xs font-semibold text-white transition hover:-translate-y-px hover:bg-[#084fa8] sm:px-5.5"
             >
               Login Sekarang
               <span aria-hidden="true">&rarr;</span>

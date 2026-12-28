@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import "../ionicons";
 import FormInput from "../Components/Molecules/FormInput";
 import Button from "../Components/Atoms/Button";
 import Alert from "../Components/Atoms/Alert";
@@ -78,7 +79,7 @@ const LoginPage = () => {
                   KATA SANDI
                 </label>
 
-                <span className="text-[12px] text-gray-400">Lupa sandi? Hubungi admin</span>
+                <span className="text-[12px] text-gray-500">Lupa sandi? Hubungi admin</span>
               </div>
 
               <div className="relative flex items-center">

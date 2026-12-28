@@ -1,4 +1,4 @@
-const statusPesanan = {
+﻿const statusPesanan = {
   Baru: {
     tab: "Pesanan Baru",
     label: "Menunggu Diproses",
@@ -22,7 +22,7 @@ const statusPesanan = {
   Siap: {
     tab: "Siap Diambil",
     label: "Siap Diambil",
-    warna: "bg-[#2186ff] text-white",
+    warna: "bg-[#0b63ce] text-white",
     tombol: "Serahkan & Selesaikan",
     tombolDetail: "Pesanan Diterima Pelanggan, Selesaikan Pesanan",
     judulInfo: "Makanan Siap di Pick-up Counter",
@@ -32,7 +32,7 @@ const statusPesanan = {
   Selesai: {
     tab: "Selesai",
     label: "Selesai & Lunas",
-    warna: "bg-[#2186ff] text-white",
+    warna: "bg-[#0b63ce] text-white",
     tombol: "",
     tombolDetail: "",
     judulInfo: "Pesanan Sukses & Telah Diambil",

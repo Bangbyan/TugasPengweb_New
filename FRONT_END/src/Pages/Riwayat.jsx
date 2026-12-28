@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+﻿import { useCallback, useState } from "react";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import Button from "../Components/Atoms/Button";
 import Alert from "../Components/Atoms/Alert";
@@ -100,7 +100,7 @@ const RiwayatTransaksi = () => {
   const kelasFilter = (aktif) =>
     `rounded-lg px-5 py-2.5 text-sm font-medium transition ${
       aktif
-        ? "bg-[#2186ff] text-white shadow-sm"
+        ? "bg-[#0b63ce] text-white shadow-sm"
         : "bg-white text-gray-700 hover:bg-gray-100"
     }`;
 
@@ -143,7 +143,7 @@ const RiwayatTransaksi = () => {
                 </p>
               </div>
 
-              <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#2186ff] text-3xl text-white">
+              <span className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#0b63ce] text-3xl text-white">
                 <ion-icon name="cash-outline" />
               </span>
             </div>
@@ -271,7 +271,7 @@ const RiwayatTransaksi = () => {
                         Metode: {t.metode === "QRIS" ? "QRIS" : "Tunai (Cash)"}
                       </span>
 
-                      <span className="inline-flex items-center gap-1.5 rounded bg-[#2186ff] px-3 py-1.5 text-sm font-medium text-white">
+                      <span className="inline-flex items-center gap-1.5 rounded bg-[#0b63ce] px-3 py-1.5 text-sm font-medium text-white">
                         <span className="h-2 w-2 rounded-full bg-white" />
                         {t.status}
                       </span>
@@ -407,7 +407,7 @@ const RiwayatTransaksi = () => {
                   <p className="text-xs font-semibold tracking-wide text-gray-500">
                     STATUS
                   </p>
-                  <span className="mt-1 inline-flex items-center gap-1.5 rounded bg-[#2186ff] px-3 py-1.5 text-sm font-medium text-white">
+                  <span className="mt-1 inline-flex items-center gap-1.5 rounded bg-[#0b63ce] px-3 py-1.5 text-sm font-medium text-white">
                     <span className="h-2 w-2 rounded-full bg-white" />
                     {transaksiTerpilih.status}
                   </span>

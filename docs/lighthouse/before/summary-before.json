@@ -1,0 +1,144 @@
+{
+  "url": "http://localhost:4173/",
+  "waktu": "2026-12-28T15:42:32.142Z",
+  "label": "before",
+  "modes": {
+    "mobile": {
+      "skor": {
+        "performance": 97,
+        "accessibility": 91,
+        "best-practices": 100,
+        "seo": 90
+      },
+      "semuaRun": [
+        {
+          "performance": 97,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        },
+        {
+          "performance": 96,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        },
+        {
+          "performance": 97,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        }
+      ],
+      "metrik": {
+        "fcp": "1.6 s",
+        "lcp": "2.5 s",
+        "tbt": "60 ms",
+        "cls": "0",
+        "si": "1.6 s"
+      },
+      "temuan": {
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "judul": "First Contentful Paint",
+            "skor": 0.95,
+            "nilai": "1.6 s",
+            "deskripsi": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/)."
+          },
+          {
+            "id": "largest-contentful-paint",
+            "judul": "Largest Contentful Paint",
+            "skor": 0.9,
+            "nilai": "2.5 s",
+            "deskripsi": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "judul": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "skor": 0,
+            "nilai": "",
+            "deskripsi": "Low-contrast text is difficult or impossible for many users to read. [Learn how to provide sufficient color contrast](https://dequeuniversity.com/rules/axe/4.14/color-contrast)."
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "judul": "Document does not have a meta description",
+            "skor": 0,
+            "nilai": "",
+            "deskripsi": "Meta descriptions may be included in search results to concisely summarize page content. [Learn more about the meta description](https://developer.chrome.com/docs/lighthouse/seo/meta-description/)."
+          }
+        ]
+      }
+    },
+    "desktop": {
+      "skor": {
+        "performance": 100,
+        "accessibility": 91,
+        "best-practices": 100,
+        "seo": 90
+      },
+      "semuaRun": [
+        {
+          "performance": 100,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        },
+        {
+          "performance": 100,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        },
+        {
+          "performance": 100,
+          "accessibility": 91,
+          "best-practices": 100,
+          "seo": 90
+        }
+      ],
+      "metrik": {
+        "fcp": "0.5 s",
+        "lcp": "0.7 s",
+        "tbt": "0 ms",
+        "cls": "0",
+        "si": "0.5 s"
+      },
+      "temuan": {
+        "performance": [
+          {
+            "id": "largest-contentful-paint",
+            "judul": "Largest Contentful Paint",
+            "skor": 0.99,
+            "nilai": "0.7 s",
+            "deskripsi": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)"
+          }
+        ],
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "judul": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "skor": 0,
+            "nilai": "",
+            "deskripsi": "Low-contrast text is difficult or impossible for many users to read. [Learn how to provide sufficient color contrast](https://dequeuniversity.com/rules/axe/4.14/color-contrast)."
+          }
+        ],
+        "best-practices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "judul": "Document does not have a meta description",
+            "skor": 0,
+            "nilai": "",
+            "deskripsi": "Meta descriptions may be included in search results to concisely summarize page content. [Learn more about the meta description](https://developer.chrome.com/docs/lighthouse/seo/meta-description/)."
+          }
+        ]
+      }
+    }
+  }
+}

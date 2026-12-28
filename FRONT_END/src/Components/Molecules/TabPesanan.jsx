@@ -1,10 +1,10 @@
-const TabPesanan = ({ label, jumlah, aktif, onClick }) => {
+﻿const TabPesanan = ({ label, jumlah, aktif, onClick }) => {
   let warnaTab = "border-transparent text-gray-700 hover:text-gray-900";
   let warnaAngka = "bg-gray-100 text-gray-600";
 
   if (aktif) {
-    warnaTab = "border-[#2186ff] text-[#2186ff]";
-    warnaAngka = "bg-[#2186ff] text-white";
+    warnaTab = "border-[#0b63ce] text-[#0b63ce]";
+    warnaAngka = "bg-[#0b63ce] text-white";
   }
 
   return (

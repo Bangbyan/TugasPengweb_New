@@ -1,5 +1,5 @@
-const Button = ({ children, onClick, type = "button", variant = "primary", className = "", disabled = false }) => {
-  let warna = "bg-[#2186ff] text-white hover:bg-[#086bdc]";
+﻿const Button = ({ children, onClick, type = "button", variant = "primary", className = "", disabled = false }) => {
+  let warna = "bg-[#0b63ce] text-white hover:bg-[#084fa8]";
   if (variant === "outline") {
     warna = "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50";
   }

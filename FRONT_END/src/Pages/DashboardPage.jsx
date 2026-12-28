@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+﻿import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import StatCard from "../Components/Molecules/StatCard";
@@ -80,7 +80,7 @@ const DashboardPage = () => {
 
         <section className="mb-8 flex flex-col gap-5 rounded-lg border border-gray-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#2186ff] text-white">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#0b63ce] text-white">
               <ion-icon name="storefront-outline" className="text-2xl" />
             </div>
 
@@ -157,7 +157,7 @@ const DashboardPage = () => {
             </div>
 
             {antrean && antrean.meta.total > perluDiproses.length && (
-              <Link to="/pesanan" className="text-sm font-semibold text-[#2186ff] hover:underline">
+              <Link to="/pesanan" className="text-sm font-semibold text-[#0b63ce] hover:underline">
                 Lihat semua ({antrean.meta.total}) →
               </Link>
             )}

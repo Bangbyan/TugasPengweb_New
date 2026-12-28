@@ -45,7 +45,74 @@ Folder `src/ai/` kami kerjakan bergantian. Tiap orang menambahkan endpoint AI mi
 - Keamanan tambahan: Helmet dan rate limit (100 request per menit, login dan AI 10 per menit).
 - Optimasi: kompresi gzip, pagination, index database, cache hasil AI selama 10 menit, dan halaman React dimuat terpisah (lazy loading).
 - Lima fitur AI: deskripsi menu, insight penjualan, asisten warung, rekomendasi stok, dan tagline warung.
-- Test: 67 unit test dan 23 e2e test.
+- Test: 67 unit test dan 23 e2e test backend, ditambah 21 unit test frontend (Vitest).
+
+## Unit Testing dan Optimasi Frontend (BAB 12)
+
+Pada BAB 12 saya menambahkan unit test untuk fungsi JavaScript murni di frontend, lalu melakukan audit Lighthouse pada halaman utama (`/`) sebelum dan sesudah optimasi. Semua angka di bawah berasal dari hasil audit yang tersimpan di `docs/lighthouse/`.
+
+### Unit Testing (Vitest)
+
+Frontend memakai **Vitest** dengan environment `node` (konfigurasi di `FRONT_END/vitest.config.js`). Ada 3 fungsi murni yang diuji dengan total **21 test case**; setiap fungsi memiliki happy path, edge case, dan invalid input, dengan pola Arrange–Act–Assert.
+
+| Fungsi | Lokasi | Kontrak | Jumlah test |
+|---|---|---|---|
+| `formatRupiah(angka)` | `FRONT_END/src/lib/format.js` | Mengubah nominal menjadi teks rupiah format Indonesia (`Rp 15.000`). Nilai `0`, `null`, dan `undefined` menjadi `Rp 0`; string angka tetap diformat; input bukan angka tidak melempar error dan menghasilkan `Rp NaN`. | 7 |
+| `geserTanggal(iso, hari)` | `FRONT_END/src/lib/format.js` | Menggeser tanggal ISO `YYYY-MM-DD` sebanyak `hari` (boleh negatif) tanpa terpengaruh zona waktu. Menangani batas bulan, batas tahun, dan tahun kabisat; melempar `RangeError` untuk tanggal tidak valid. | 7 |
+| `validasiKataSandi(password, konfirmasi)` | `FRONT_END/src/lib/validasi.js` | Mengembalikan pesan bila konfirmasi kata sandi berbeda, atau kata sandi kurang dari 8 karakter / tidak memuat huruf dan angka; mengembalikan `""` bila valid. Logika ini dipindahkan dari `RegisterPage.jsx` tanpa mengubah perilaku. | 7 |
+
+```bash
+cd FRONT_END
+npm test                 # menjalankan semua unit test (vitest run)
+npm run test:watch       # mode watch
+npm run test:ui          # laporan interaktif Vitest UI
+npm run test:coverage    # laporan coverage ke folder coverage/
+```
+
+Hasil: **2 file test lulus, 21 test lulus (21 passed)**. Screenshot: `docs/screenshots/unit-testing.png`.
+
+### Optimisasi yang Dilakukan
+
+1. **Self-hosting font Plus Jakarta Sans.** Sebelumnya `@import` Google Fonts di bagian atas `index.css` memblokir render (Lighthouse `render-blocking-insight`: CSS Google Fonts memakan sekitar 817 ms). Sekarang font latin variable (normal & italic) disimpan di `FRONT_END/public/fonts/`, dimuat lewat `@font-face` dengan `font-display: swap`, dan font normal di-`preload` dari `index.html`. Tidak ada lagi request ke domain pihak ketiga.
+2. **Memindahkan registrasi ionicons dari entry utama.** `import "./ionicons"` di `main.jsx` membuat seluruh kode ikon masuk ke bundle utama (Lighthouse `unused-javascript` sekitar 39 KiB). Import dipindahkan ke `DashboardLayout`, `LoginPage`, dan `RegisterPage` yang benar-benar memakai `<ion-icon>`, sehingga landing page tidak mengunduhnya. Bundle utama turun dari 305,42 kB menjadi 264,05 kB (gzip 97,51 kB menjadi 84,23 kB).
+3. **Memperbaiki kontras warna.** Lighthouse accessibility menandai tombol login landing (`color-contrast`): teks putih di atas `#2186ff` hanya 3,54:1. Warna biru utama diganti menjadi `#0b63ce` (kontras dengan putih 5,69:1) dan hover menjadi `#084fa8` di 15 file; teks bantuan `text-gray-400` di Login/Register dinaikkan ke `text-gray-500`. Accessibility naik dari 91 ke 100.
+4. **Melengkapi metadata SEO.** `index.html` diberi `<meta name="description">` dan `theme-color` (sebelumnya Lighthouse menandai `meta-description`). SEO naik dari 90 ke 100.
+5. **Mengonversi gambar promo Register ke WebP.** `momo masak.png` (75,05 KB) dikonversi menjadi `momo masak.webp` (31,80 KB, kualitas 80), lalu `RegisterPromo` diberi atribut `width`, `height`, `decoding="async"`, dan `fetchPriority="high"`. Halaman Register juga terbebas dari temuan kontras dan LCP discovery setelah perbaikan ini.
+
+### Hasil Audit Lighthouse
+
+Metode: build produksi (`npm run build`) disajikan oleh `tools/serve-dist.mjs` (Brotli, cache immutable untuk `/assets`, fallback SPA) di `http://localhost:4173/`. Lighthouse 13.9.1 dijalankan lewat `tools/audit.mjs` dengan pengaturan default mobile dan `--preset=desktop`, masing-masing 3 kali; run median berdasarkan skor Performance yang disimpan. Metode ini sama untuk audit sebelum dan sesudah.
+
+| Kategori | Mobile Sebelum | Mobile Sesudah | Desktop Sebelum | Desktop Sesudah |
+|---|---|---|---|---|
+| Performance | 97 | 100 | 100 | 100 |
+| Accessibility | 91 | 100 | 91 | 100 |
+| Best Practices | 100 | 100 | 100 | 100 |
+| SEO | 90 | 100 | 90 | 100 |
+
+| Metrik | Mobile Sebelum | Mobile Sesudah | Desktop Sebelum | Desktop Sesudah |
+|---|---|---|---|---|
+| First Contentful Paint | 1,6 s | 0,8 s | 0,5 s | 0,2 s |
+| Largest Contentful Paint | 2,5 s | 1,8 s | 0,7 s | 0,4 s |
+| Total Blocking Time | 60 ms | 30 ms | 0 ms | 0 ms |
+| Cumulative Layout Shift | 0 | 0 | 0 | 0 |
+| Speed Index | 1,6 s | 0,9 s | 0,5 s | 0,3 s |
+
+Setelah optimasi, temuan `color-contrast` dan `meta-description` hilang sepenuhnya. Pada `render-blocking-insight`, request CSS Google Fonts sudah tidak ada; yang tersisa hanya CSS aplikasi sendiri (estimasi 150 ms di mobile, turun dari 960 ms). Pada `unused-javascript`, estimasi turun dari 39 KiB ke 34 KiB dan total transfer halaman turun dari 119 KiB ke 108 KiB; kode ikon sudah pindah ke chunk terpisah yang tidak dimuat landing page. Skor Performance tetap 100 untuk kedua mode; run mobile sesudah optimasi menghasilkan 99, 100, 100 dan desktop 100, 100, 100.
+
+### Screenshot
+
+| Kebutuhan | Lokasi |
+|---|---|
+| Hasil unit test | `docs/screenshots/unit-testing.png` |
+| Lighthouse sebelum (mobile, desktop) | `docs/screenshots/before/lighthouse-before-mobile.png`, `lighthouse-before-desktop.png` |
+| Lighthouse sesudah (mobile, desktop) | `docs/screenshots/after/lighthouse-after-mobile.png`, `lighthouse-after-desktop.png` |
+| Aplikasi desktop dan mobile (landing) | `docs/screenshots/after/app-desktop.png`, `app-mobile.png` |
+| Register dan validasi kata sandi | `docs/screenshots/after/register-desktop.png`, `register-validasi.png` |
+| Dashboard, Menu, Pesanan, Form Pesanan, Riwayat | `docs/screenshots/after/dashboard-desktop.png`, `dashboard-desktop-viewport.png`, `menu-desktop.png`, `pesanan-desktop.png`, `pesanan-form-desktop.png`, `riwayat-desktop.png`, `dashboard-mobile.png` |
+| Laporan lengkap Lighthouse (HTML + JSON) | `docs/lighthouse/before/`, `docs/lighthouse/after/` |
+
+Laporan lengkap BAB 12 tersedia di `Tugas_12_Muhammad_Abyan_Effendi_103022430014.docx` dan `Tugas_12_Muhammad_Abyan_Effendi_103022430014.pdf`.
 
 ## Struktur Folder
 
@@ -61,9 +128,16 @@ Folder `src/ai/` kami kerjakan bergantian. Tiap orang menambahkan endpoint AI mi
 │   │   └── common/      guard, decorator, filter error, utilitas
 │   ├── test/            e2e test
 │   └── requests.http    contoh request
-├── FRONT_END/           React + Vite
+├── FRONT_END/           React + Vite + Tailwind
+│   ├── public/fonts/    font Plus Jakarta Sans (self-hosted)
+│   ├── src/lib/         fungsi murni + unit test Vitest
+│   └── vitest.config.js konfigurasi unit test
+├── tools/               skrip audit Lighthouse & screenshot (dependensi terpisah)
+├── docs/
+│   ├── lighthouse/      laporan sebelum/sesudah
+│   └── screenshots/     screenshot unit test, Lighthouse, aplikasi
 ├── render.yaml          konfigurasi deploy Render
-└── docs/
+└── Tugas_12_Muhammad_Abyan_Effendi_103022430014.docx / .pdf
 ```
 
 ## Cara Menjalankan di Lokal

@@ -1,4 +1,4 @@
-import Badge from "../Atoms/Badge";
+﻿import Badge from "../Atoms/Badge";
 import Button from "../Atoms/Button";
 
 const MenuCard = ({ nama, kategori, harga, deskripsi, stok, stokAwal, onEdit }) => {
@@ -54,7 +54,7 @@ const MenuCard = ({ nama, kategori, harga, deskripsi, stok, stokAwal, onEdit }) 
           )}
 
           {!habis && !menipis && (
-            <Badge warna="bg-[#2186ff] text-white">● Tersedia</Badge>
+            <Badge warna="bg-[#0b63ce] text-white">● Tersedia</Badge>
           )}
         </div>
 

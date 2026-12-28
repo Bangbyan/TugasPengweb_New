@@ -3,7 +3,11 @@ const RegisterPromo = ({ gambar, judul, deskripsi, statistik }) => {
     <aside className="rounded-xl border border-gray-200 bg-white p-4 text-center">
       <img
         src={gambar}
-        alt="Momo Cooking"
+        alt="Ilustrasi Momo memasak"
+        width="480"
+        height="480"
+        fetchPriority="high"
+        decoding="async"
         className="mb-4 h-64 w-full rounded-lg object-cover"
       />
 

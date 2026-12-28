@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import momoMasak from "../assets/momo masak.png";
+import "../ionicons";
+import momoMasak from "../assets/momo masak.webp";
 import FormInput from "../Components/Molecules/FormInput";
 import Button from "../Components/Atoms/Button";
 import Alert from "../Components/Atoms/Alert";
 import { useAuth } from "../hooks/useAuth";
 import RegisterPromo from "../Components/Organisms/RegisterPromo";
+import { validasiKataSandi } from "../lib/validasi";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -38,12 +40,9 @@ const RegisterPage = () => {
     e.preventDefault();
     setError("");
 
-    if (password !== konfirmasiPassword) {
-      setError("Konfirmasi kata sandi tidak sama");
-      return;
-    }
-    if (password.length < 8 || !/[A-Za-z]/.test(password) || !/\d/.test(password)) {
-      setError("Kata sandi minimal 8 karakter dan mengandung huruf serta angka");
+    const kesalahanSandi = validasiKataSandi(password, konfirmasiPassword);
+    if (kesalahanSandi) {
+      setError(kesalahanSandi);
       return;
     }
 
@@ -199,7 +198,7 @@ const RegisterPage = () => {
                       className="w-full resize-y rounded-md border border-gray-300 px-3.5 py-3 text-sm outline-none transition placeholder:text-gray-400 focus:border-blue-600"
                     />
 
-                    <p className="mt-1 text-right text-[11px] text-gray-400">
+                    <p className="mt-1 text-right text-[11px] text-gray-500">
                       {alamat.length}/200 karakter
                     </p>
                   </div>
@@ -247,7 +246,7 @@ const RegisterPage = () => {
                 <div className="relative my-6 text-center">
                   <div className="absolute top-1/2 w-full border-t border-gray-100" />
 
-                  <span className="relative bg-white px-3 text-[11px] font-bold tracking-wide text-gray-400">
+                  <span className="relative bg-white px-3 text-[11px] font-bold tracking-wide text-gray-500">
                     SUDAH TERDAFTAR?
                   </span>
                 </div>
