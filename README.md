@@ -11,6 +11,7 @@ Link aplikasi (diisi setelah deploy):
 - Frontend: `https://....vercel.app`
 - Backend: `https://....onrender.com`, dokumentasi API di `/docs`
 
+
 ## Anggota dan Pembagian Tugas
 
 | No | Nama | NIM | Frontend | Backend |
