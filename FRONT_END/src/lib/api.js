@@ -9,6 +9,7 @@ export const tokenStore = {
   hapus: () => localStorage.removeItem(KUNCI_TOKEN),
 };
 
+
 export class ApiError extends Error {
   constructor(status, message) {
     super(message);
