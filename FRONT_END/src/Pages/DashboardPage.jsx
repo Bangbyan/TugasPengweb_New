@@ -4,6 +4,7 @@ import DashboardLayout from "../Layouts/DashboardLayout";
 import StatCard from "../Components/Molecules/StatCard";
 import PesananList from "../Components/Organisms/PesananList";
 import InsightAI from "../Components/Organisms/InsightAI";
+import PembuatMenuAI from "../Components/Organisms/PembuatMenuAI";
 import Alert from "../Components/Atoms/Alert";
 import Spinner from "../Components/Atoms/Spinner";
 import { useAuth } from "../hooks/useAuth";
@@ -142,6 +143,8 @@ const DashboardPage = () => {
         )}
 
         <InsightAI />
+
+        <PembuatMenuAI />
 
         <section>
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

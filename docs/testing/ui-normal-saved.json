@@ -1,0 +1,12 @@
+{
+  "id": 11,
+  "nama": "Nasi Goreng Kampung Spesial",
+  "harga": 18000,
+  "stok": 12,
+  "stokAwal": 12,
+  "kategori": "Makanan Utama",
+  "deskripsi": "Nasi goreng kampung dengan telur, ayam suwir, dan kecap manis. Disajikan hangat bersama acar dan kerupuk.",
+  "userId": 2,
+  "createdAt": "2026-12-29T05:27:39.671Z",
+  "updatedAt": "2026-12-29T05:27:39.671Z"
+}

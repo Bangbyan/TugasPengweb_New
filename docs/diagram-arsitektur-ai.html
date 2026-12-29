@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Diagram Arsitektur AI Pembuat Deskripsi Menu Warung UMKM</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      svg {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="1400" height="850" viewBox="0 0 1400 850" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b63ce" />
+        </marker>
+        <marker id="arrow-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+        </marker>
+        <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed" />
+        </marker>
+        <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.10" />
+        </filter>
+      </defs>
+
+      <rect x="0" y="0" width="1400" height="850" fill="#ffffff" />
+
+      <!-- Judul -->
+      <text x="30" y="44" font-size="26" font-weight="bold" fill="#0f172a">
+        Arsitektur AI Assistant – Pembuat Deskripsi Menu Warung
+      </text>
+      <text x="30" y="72" font-size="15" fill="#475569">
+        Alur: Frontend → Backend → Provider AI → Backend → Frontend (draf) → simpan manual oleh pengguna
+      </text>
+
+      <!-- Label trust boundary di bagian atas -->
+      <text x="376" y="98" font-size="10.5" font-weight="bold" fill="#b45309" text-anchor="middle">TRUST BOUNDARY</text>
+      <text x="1068" y="98" font-size="10.5" font-weight="bold" fill="#b45309" text-anchor="middle">TRUST BOUNDARY</text>
+
+      <!-- Zona Frontend -->
+      <rect x="28" y="108" width="326" height="628" rx="14" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="9 6" />
+      <text x="48" y="136" font-size="13" font-weight="bold" fill="#334155" letter-spacing="0.6">FRONTEND (BROWSER)</text>
+      <text x="48" y="155" font-size="12" fill="#64748b">tidak tepercaya — bisa dilihat &amp; diubah pengguna</text>
+
+      <!-- Zona Backend -->
+      <rect x="398" y="108" width="648" height="628" rx="14" fill="#eff6ff" stroke="#0b63ce" stroke-width="2" stroke-dasharray="9 6" />
+      <text x="420" y="136" font-size="13" font-weight="bold" fill="#0b4a9e" letter-spacing="0.6">BACKEND NESTJS (SERVER)</text>
+      <text x="420" y="155" font-size="12" fill="#3b6291">tepercaya — validasi, panggil AI, normalisasi, simpan data</text>
+
+      <!-- Zona Provider AI -->
+      <rect x="1090" y="108" width="282" height="628" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" stroke-dasharray="9 6" />
+      <text x="1110" y="136" font-size="13" font-weight="bold" fill="#5b21b6" letter-spacing="0.6">PROVIDER AI</text>
+      <text x="1110" y="155" font-size="12" fill="#6d5a94">layanan pihak ketiga (Groq API)</text>
+
+      <!-- Garis trust boundary -->
+      <line x1="376" y1="108" x2="376" y2="736" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.7" />
+      <line x1="1068" y1="108" x2="1068" y2="736" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 5" opacity="0.7" />
+
+      <!-- Kotak Frontend -->
+      <g filter="url(#shadow)">
+        <rect x="48" y="176" width="286" height="118" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="420" y="176" width="270" height="102" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="728" y="176" width="298" height="102" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="420" y="316" width="270" height="92" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5" />
+        <rect x="728" y="316" width="298" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="560" y="452" width="390" height="112" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="48" y="398" width="286" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="48" y="600" width="286" height="92" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="420" y="620" width="598" height="88" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <rect x="1110" y="316" width="242" height="128" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+      </g>
+
+      <!-- Isi kotak 1: Pengguna -->
+      <circle cx="70" cy="200" r="11" fill="#334155" />
+      <text x="70" y="204.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">1</text>
+      <text x="88" y="205" font-size="15" font-weight="bold" fill="#0f172a">Pengguna mengisi form</text>
+      <text x="66" y="232" font-size="13" fill="#334155">Nama menu + informasi tambahan</text>
+      <text x="66" y="253" font-size="12" fill="#64748b">(bahan, rasa, keunggulan produk)</text>
+      <text x="66" y="274" font-size="12" fill="#64748b">di Dashboard → Pembuat Menu AI</text>
+
+      <!-- Isi kotak 2: Endpoint -->
+      <circle cx="442" cy="200" r="11" fill="#0b63ce" />
+      <text x="442" y="204.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">2</text>
+      <text x="460" y="205" font-size="14" font-weight="bold" fill="#0f172a">POST /ai/generate-menu</text>
+      <text x="438" y="230" font-size="12.5" fill="#334155">JwtAuthGuard: verifikasi Bearer JWT</text>
+      <text x="438" y="250" font-size="12.5" fill="#334155">Validasi GenerateMenuDto (400 jika salah)</text>
+
+      <!-- Isi kotak 3: Prompt -->
+      <circle cx="750" cy="200" r="11" fill="#0b63ce" />
+      <text x="750" y="204.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">3</text>
+      <text x="768" y="205" font-size="14" font-weight="bold" fill="#0f172a">Prompt builder</text>
+      <text x="746" y="230" font-size="12.5" fill="#334155">System prompt + &lt;data_menu&gt;</text>
+      <text x="746" y="250" font-size="12.5" fill="#334155">Data pengguna = data, bukan instruksi</text>
+
+      <!-- Isi kotak .env -->
+      <text x="438" y="342" font-size="14" font-weight="bold" fill="#92400e">.env (khusus server)</text>
+      <text x="438" y="366" font-size="13" font-weight="bold" fill="#334155">LLM_API_KEY</text>
+      <text x="438" y="388" font-size="12" fill="#64748b">tidak pernah dikirim ke browser</text>
+
+      <!-- Isi kotak 4: panggil AI -->
+      <circle cx="750" cy="340" r="11" fill="#0b63ce" />
+      <text x="750" y="344.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">4</text>
+      <text x="768" y="345" font-size="14" font-weight="bold" fill="#0f172a">Panggil provider AI</text>
+      <text x="746" y="370" font-size="12.5" fill="#334155">HTTPS + API key, JSON mode</text>
+      <text x="746" y="390" font-size="12.5" fill="#334155">timeout &amp; error 502/503 ditangani</text>
+
+      <!-- Isi kotak 5: normalisasi -->
+      <circle cx="582" cy="476" r="11" fill="#0b63ce" />
+      <text x="582" y="480.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+      <text x="600" y="481" font-size="14.5" font-weight="bold" fill="#0f172a">normalizeMenuOutput()</text>
+      <text x="578" y="505" font-size="12.5" fill="#334155">Parse JSON dengan aman; validasi kategori, tipe data,</text>
+      <text x="578" y="525" font-size="12.5" fill="#334155">batas panjang teks, harga, dan beri fallback.</text>
+      <text x="578" y="547" font-size="12.5" fill="#334155">Teks mentah AI tidak pernah diteruskan ke frontend.</text>
+
+      <!-- Isi kotak 6: draf -->
+      <circle cx="70" cy="422" r="11" fill="#334155" />
+      <text x="70" y="426.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">6</text>
+      <text x="88" y="427" font-size="15" font-weight="bold" fill="#0f172a">Draf AI ditampilkan</text>
+      <text x="66" y="452" font-size="13" fill="#334155">Nama, kategori, deskripsi, harga</text>
+      <text x="66" y="473" font-size="13" fill="#334155">Dapat diedit oleh pengguna</text>
+      <text x="66" y="494" font-size="12" fill="#64748b">Stok awal diisi manual</text>
+      <text x="66" y="513" font-size="12" fill="#64748b">Belum tersimpan di database</text>
+
+      <!-- Isi kotak 7: tombol simpan -->
+      <circle cx="70" cy="624" r="11" fill="#334155" />
+      <text x="70" y="628.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">7</text>
+      <text x="88" y="629" font-size="15" font-weight="bold" fill="#0f172a">Tombol Simpan Menu</text>
+      <text x="66" y="654" font-size="13" fill="#334155">Ditekan manual oleh pengguna</text>
+      <text x="66" y="675" font-size="12" fill="#64748b">(human-in-the-loop)</text>
+
+      <!-- Isi kotak 8: simpan -->
+      <circle cx="442" cy="644" r="11" fill="#0b63ce" />
+      <text x="442" y="648.5" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">8</text>
+      <text x="460" y="649" font-size="14" font-weight="bold" fill="#0f172a">POST /menu → MenuService → Prisma → PostgreSQL</text>
+      <text x="438" y="675" font-size="12.5" fill="#334155">Hanya berjalan setelah pengguna menekan Simpan Menu</text>
+      <text x="438" y="696" font-size="12" fill="#64748b">Mekanisme simpan menu lama tetap dipakai, tanpa auto-save</text>
+
+      <!-- Isi kotak provider AI -->
+      <text x="1130" y="345" font-size="16" font-weight="bold" fill="#4c1d95">Groq API (LLM)</text>
+      <text x="1130" y="369" font-size="12.5" fill="#334155">model openai/gpt-oss-120b</text>
+      <text x="1130" y="391" font-size="12.5" fill="#334155">Menerima prompt + API key</text>
+      <text x="1130" y="413" font-size="12.5" fill="#334155">Mengembalikan JSON mentah</text>
+      <text x="1130" y="433" font-size="11.5" fill="#6d5a94">jawaban tidak dipercaya begitu saja</text>
+
+      <!-- Panah 1 -->
+      <line x1="334" y1="228" x2="416" y2="228" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+      <rect x="328" y="158" width="96" height="17" rx="3" fill="#ffffff" />
+      <text x="376" y="170" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">1  POST + Bearer JWT</text>
+
+      <!-- Panah 2 -->
+      <line x1="690" y1="227" x2="724" y2="227" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+
+      <!-- Panah 3 -->
+      <line x1="877" y1="278" x2="877" y2="312" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+      <text x="888" y="300" font-size="11" font-weight="bold" fill="#0b63ce">3</text>
+
+      <!-- Panah .env dibaca -->
+      <line x1="690" y1="362" x2="724" y2="362" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+
+      <!-- Panah 4: ke provider -->
+      <line x1="1026" y1="350" x2="1106" y2="350" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+      <rect x="1028" y="327" width="80" height="17" rx="3" fill="#ffffff" />
+      <text x="1068" y="340" font-size="11" font-weight="bold" fill="#6d28d9" text-anchor="middle">4 + API key</text>
+
+      <!-- Panah provider kembali -->
+      <line x1="1110" y1="405" x2="1030" y2="405" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow-purple)" />
+      <rect x="1030" y="414" width="76" height="17" rx="3" fill="#ffffff" />
+      <text x="1068" y="426" font-size="10.5" font-weight="bold" fill="#6d28d9" text-anchor="middle">JSON mentah</text>
+
+      <!-- Panah 5: provider -> normalisasi (dari kotak panggil AI ke normalisasi) -->
+      <line x1="852" y1="408" x2="800" y2="449" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+      <text x="838" y="436" font-size="11" font-weight="bold" fill="#0b63ce">5</text>
+
+      <!-- Panah 6: normalisasi -> draf di frontend -->
+      <polyline points="558,512 376,512 376,462 337,462" fill="none" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+      <text x="462" y="532" font-size="11" font-weight="bold" fill="#0b63ce" text-anchor="middle">6  JSON terstruktur (draf)</text>
+
+      <!-- Panah edit draf ke tombol simpan -->
+      <line x1="191" y1="526" x2="191" y2="596" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+      <text x="201" y="566" font-size="11" fill="#475569">diperiksa / diedit</text>
+
+      <!-- Panah 8: tombol simpan -> POST /menu -->
+      <line x1="334" y1="646" x2="416" y2="660" stroke="#0b63ce" stroke-width="2.2" marker-end="url(#arrow-blue)" />
+      <rect x="332" y="626" width="88" height="17" rx="3" fill="#ffffff" />
+      <text x="376" y="638" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">POST /menu</text>
+
+      <!-- Catatan bawah -->
+      <line x1="28" y1="756" x2="1372" y2="756" stroke="#e2e8f0" stroke-width="1.5" />
+      <rect x="30" y="772" width="34" height="16" rx="3" fill="none" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3" />
+      <text x="74" y="785" font-size="12.5" fill="#334155">Garis putus-putus = trust boundary (batas kepercayaan)</text>
+      <text x="30" y="811" font-size="12.5" fill="#334155">
+        API key hanya disimpan di backend/.env (LLM_API_KEY), dibaca server, dan tidak pernah dikirim ke browser atau ditulis di source code.
+      </text>
+      <text x="30" y="833" font-size="12.5" fill="#334155">
+        Jawaban AI selalu lewat normalizeMenuOutput(); hasil AI hanya draf dan tidak otomatis tersimpan ke database.
+      </text>
+    </svg>
+  </body>
+</html>

@@ -37,6 +37,20 @@ export class DeskripsiMenuDto {
   catatan?: string;
 }
 
+export class GenerateMenuDto {
+  @Bersihkan()
+  @IsString({ message: 'nama menu harus berupa teks' })
+  @IsNotEmpty({ message: 'nama menu wajib diisi' })
+  @MaxLength(100, { message: 'nama menu maksimal 100 karakter' })
+  nama: string;
+
+  @IsOptional()
+  @Bersihkan()
+  @IsString({ message: 'informasi tambahan harus berupa teks' })
+  @MaxLength(500, { message: 'informasi tambahan maksimal 500 karakter' })
+  informasi?: string;
+}
+
 export class RiwayatChatDto {
   @IsIn(['user', 'assistant'])
   role: 'user' | 'assistant';
@@ -81,6 +95,13 @@ export class TaglineWarungDto {
 
 export class DeskripsiMenuResponse {
   deskripsi: string;
+}
+
+export class GenerateMenuResponse {
+  nama: string;
+  kategori: string;
+  deskripsi: string;
+  harga: number;
 }
 
 export class InsightResponse {

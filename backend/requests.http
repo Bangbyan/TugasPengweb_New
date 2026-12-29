@@ -185,3 +185,15 @@ Content-Type: application/json
   "kategoriUsaha": "warteg",
   "alamat": "Jl. Melati No. 12, Jakarta"
 }
+
+### PEMBUAT DRAF MENU (Tugas 13 / Pekan 13)
+# Hasilnya hanya draf (tidak disimpan ke database).
+# Simpan menu tetap lewat POST /menu setelah pengguna mengedit draf.
+POST {{base}}/ai/generate-menu
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nama": "Nasi Goreng Kampung",
+  "informasi": "Bahan: nasi, telur, ayam suwir, kecap manis. Rasa gurih manis, porsi mengenyangkan."
+}

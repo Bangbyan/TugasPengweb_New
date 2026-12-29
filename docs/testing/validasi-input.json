@@ -1,0 +1,5 @@
+﻿tanpa token -> HTTP 401 | {"statusCode":401,"error":"Unauthorized","message":"Token tidak ditemukan, silakan login","path":"/ai/generate-menu","timestamp":"2026-12-29T05:24:50.098Z"}
+nama kosong -> HTTP 400 | {"statusCode":400,"error":"Bad Request","message":["nama menu wajib diisi"],"path":"/ai/generate-menu","timestamp":"2026-12-29T05:24:50.120Z"}
+nama > 100 karakter -> HTTP 400 | {"statusCode":400,"error":"Bad Request","message":["nama menu maksimal 100 karakter"],"path":"/ai/generate-menu","timestamp":"2026-12-29T05:24:50.138Z"}
+informasi > 500 karakter -> HTTP 400 | {"statusCode":400,"error":"Bad Request","message":["informasi tambahan maksimal 500 karakter"],"path":"/ai/generate-menu","timestamp":"2026-12-29T05:24:50.157Z"}
+field asing -> HTTP 400 | {"statusCode":400,"error":"Bad Request","message":["property admin should not exist"],"path":"/ai/generate-menu","timestamp":"2026-12-29T05:24:50.175Z"}

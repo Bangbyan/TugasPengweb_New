@@ -1,0 +1,18 @@
+﻿=== BACKEND UNIT TEST: npm test -- --runInBand ===
+Test Suites: 14 passed, 14 total
+Tests:       79 passed, 79 total
+Snapshots:   0 total
+Time:        7.497 s, estimated 8 s
+
+=== BACKEND E2E TEST: npm run test:e2e -- --runInBand ===
+Test Suites: 1 passed, 1 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        5.584 s, estimated 7 s
+
+=== FRONTEND UNIT TEST (Vitest): npm test ===
+> vitest run
+ RUN  v5.1.2 D:/Semester 5/Perancangan dan Pemrograman Web/Tugas Non Praktikum/Tugas_Pengweb_New/PengWeb_Sems5_LT/FRONT_END
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Duration  345ms (tests 34%, import 30%, transform 22%, worker 14%)

@@ -30,7 +30,7 @@ export class LlmService {
 
   async chat(
     messages: PesanLlm[],
-    opsi: { maxTokens?: number; temperature?: number } = {},
+    opsi: { maxTokens?: number; temperature?: number; json?: boolean } = {},
   ): Promise<string> {
     const apiKey = this.config.get<string>('LLM_API_KEY');
     if (!apiKey) {
@@ -63,6 +63,7 @@ export class LlmService {
           temperature: opsi.temperature ?? 0.6,
           max_tokens: opsi.maxTokens ?? 1024,
           ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
+          ...(opsi.json ? { response_format: { type: 'json_object' } } : {}),
         }),
         signal: controller.signal,
       });

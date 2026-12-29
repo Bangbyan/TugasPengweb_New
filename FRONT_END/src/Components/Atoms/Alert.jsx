@@ -7,6 +7,10 @@ const Alert = ({ children, jenis = "error", className = "" }) => {
     warna = "border-blue-200 bg-blue-50 text-blue-700";
     ikon = "information-circle-outline";
   }
+  if (jenis === "sukses") {
+    warna = "border-green-200 bg-green-50 text-green-700";
+    ikon = "checkmark-circle-outline";
+  }
 
   return (
     <div role="alert" className={`flex items-start gap-2 rounded-md border px-3.5 py-3 text-sm ${warna} ${className}`}>

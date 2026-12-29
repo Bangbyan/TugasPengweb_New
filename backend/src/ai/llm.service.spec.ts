@@ -73,6 +73,24 @@ describe('LlmService', () => {
     expect(body).not.toHaveProperty('reasoning_effort');
   });
 
+  it('bisa meminta format JSON ke provider lewat opsi json', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: () =>
+        Promise.resolve({ choices: [{ message: { content: '{"ok":true}' } }] }),
+    });
+    global.fetch = fetchMock;
+
+    await buatService({ LLM_API_KEY: 'k' }).chat(
+      [{ role: 'user', content: 'x' }],
+      { json: true },
+    );
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.response_format).toEqual({ type: 'json_object' });
+  });
+
   it('429 diteruskan sebagai Too Many Requests', async () => {
     global.fetch = jest.fn().mockResolvedValue({ ok: false, status: 429 });
     const err = await buatService({ LLM_API_KEY: 'k' })

@@ -9,6 +9,7 @@ import {
 } from '@nestjs/common';
 import {
   ApiBadGatewayResponse,
+  ApiBadRequestResponse,
   ApiBearerAuth,
   ApiOperation,
   ApiQuery,
@@ -22,6 +23,8 @@ import { AiService } from './ai.service';
 import {
   DeskripsiMenuDto,
   DeskripsiMenuResponse,
+  GenerateMenuDto,
+  GenerateMenuResponse,
   InsightResponse,
   JawabanAsistenResponse,
   RekomendasiStokResponse,
@@ -44,6 +47,16 @@ export class AiController {
   @ApiOperation({ summary: 'Generate deskripsi menu otomatis' })
   deskripsiMenu(@Body() dto: DeskripsiMenuDto): Promise<DeskripsiMenuResponse> {
     return this.aiService.deskripsiMenu(dto);
+  }
+
+  @Post('generate-menu')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({
+    summary: 'Buat draf data menu (nama, kategori, deskripsi, harga)',
+  })
+  @ApiBadRequestResponse({ description: 'Input tidak valid' })
+  generateMenu(@Body() dto: GenerateMenuDto): Promise<GenerateMenuResponse> {
+    return this.aiService.generateMenu(dto);
   }
 
   @Get('insight-penjualan')
